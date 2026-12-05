@@ -3,7 +3,7 @@ WORKDIR /app/frontend
 
 FROM base AS builder
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm ci --legacy-peer-deps
 COPY . .
 # Ensure next.config.js has output: 'standalone'
 RUN npm run build
