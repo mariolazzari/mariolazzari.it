@@ -1,18 +1,15 @@
-# Use the latest node alpine image
-FROM node:latest
 
-# Set working directory
+FROM node:26-alpine
+
 WORKDIR /app/frontend
 
-# Install dependencies only when package files change
+# Install dependencies
 COPY package.json package-lock.json ./
-RUN npm install --legacy-peer-deps
+RUN npm ci --legacy-peer-deps
 
 # Copy source code
 COPY . .
 
-# Expose Next.js port
 EXPOSE 3000
 
-# Start development mode
 CMD ["npm", "run", "dev"]

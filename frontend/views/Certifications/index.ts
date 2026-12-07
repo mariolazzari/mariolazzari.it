@@ -6,6 +6,13 @@ export * from "./SearchResults";
 
 export const certifications: Certification[] = [
   {
+    title: "Learn C",
+    date: "2026-12-07T08:00:00.000Z",
+    url: "https://www.boot.dev/certificates/48114e63-16b2-4117-aca5-e7a31e498c18",
+    imagePath: "/certifications/bd-learn-c.png",
+    tags: ["c"],
+  },
+  {
     title: "Learn memory management in C",
     date: "2026-11-20T08:00:00.000Z",
     url: "https://www.boot.dev/certificates/95080028-ba1e-402b-b534-34ff3eca88d9",

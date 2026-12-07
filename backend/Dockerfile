@@ -5,7 +5,6 @@ FROM golang:latest AS builder
 WORKDIR /app/backend
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    git \
     ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
@@ -14,17 +13,17 @@ RUN go mod download
 
 COPY . .
 
-RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o server ./cmd/api
+RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 \
+    go build -trimpath -ldflags="-s -w" -o server ./cmd/api
 
 # Runner stage
-FROM alpine:latest
+FROM scratch
 
 WORKDIR /app/backend
 
-RUN apk add --no-cache ca-certificates
-
-COPY --from=builder /app/backend/server .
+COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+COPY --from=builder /app/backend/server ./server
 
 EXPOSE 8080
 
-CMD ["./server"]
+ENTRYPOINT ["./server"]
