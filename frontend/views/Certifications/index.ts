@@ -6,6 +6,13 @@ export * from "./SearchResults";
 
 export const certifications: Certification[] = [
   {
+    title: "Learn web security in Go",
+    date: "2026-12-30T08:00:00.000Z",
+    url: "https://www.boot.dev/certificates/8e76d998-63df-4b29-b0bc-d67b53425514",
+    imagePath: "/certifications/bd-go-web-sec.png",
+    tags: ["go"],
+  },
+  {
     title: "Learn C",
     date: "2026-12-07T08:00:00.000Z",
     url: "https://www.boot.dev/certificates/48114e63-16b2-4117-aca5-e7a31e498c18",
